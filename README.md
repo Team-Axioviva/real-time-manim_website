@@ -129,6 +129,6 @@ Serve this directory as the static site root; `index.html` redirects to
 subdirectory deployment. GitHub Pages deploys through
 `.github/workflows/pages.yml`, which publishes only `index.html`, `pages/` and
 `assets/`; the live site is
-https://beginwithf.github.io/real-time-manim_website/.
+https://team-axioviva.github.io/real-time-manim_website/.
 
 See [architecture notes](docs/architecture.md) before extending the site.
