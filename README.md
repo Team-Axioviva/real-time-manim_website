@@ -11,8 +11,10 @@ pages/
     manteraction.html              Manteraction product page
     try.html                       Try Real-Time Manim placeholder
     wiki.html                      Dynamic Markdown wiki and note reader
+    mindmap.html                   Stand-alone wiki graph (Architecture panel)
     phormation.html                Club PHormation page
-  zh_CN/                           Chinese pages (wiki + mind map)
+  zh_CN/  zh_HK/  de_DE/  es_ES/  fr_FR/  hi_IN/  ja_JP/  ko_KR/  pt_BR/  ru_RU/
+                                   Localized wiki.html + mindmap.html shells
 wiki/
   agent/                           Agent-facing reference (see AGENTS.md, llms.txt)
 assets/
@@ -99,9 +101,14 @@ loads its own frozen assets (`real-time-manim.full.css`,
 graph whose notes come from the separate real-time-manim repository
 (`RTM-Wiki/`), served over cdn.jsdelivr.net with raw.githubusercontent.com as a
 fallback. `pages/en_US/wiki.html` provides the same-origin dynamic Markdown
-reader for graph-node clicks. The other three HTML files remain empty until
-their designs are requested. Mobile layout is implemented for the product and
-wiki surfaces.
+reader for graph-node clicks. The same shell is repeated for every RTM-Wiki
+locale (currently **en_US, zh_CN, zh_HK, de_DE, es_ES, fr_FR, hi_IN, ja_JP,
+ko_KR, pt_BR, ru_RU**), with a matching `mindmap.html` in each
+`pages/{locale}/` folder. The globe menu is built from `WIKI_LANGUAGES` in
+`assets/js/wiki.js`: native language names, the current locale marked, a
+scrollable list, and arrow/Home/End keyboard movement. The other three HTML
+files remain empty until their designs are requested. Mobile layout is
+implemented for the product and wiki surfaces.
 
 The RTM page uses the supplied logo, Times New Roman, a black background,
 off-white foreground, and charcoal controls. Social icons are 20 px, based on
