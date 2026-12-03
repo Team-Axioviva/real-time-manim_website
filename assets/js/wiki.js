@@ -61,8 +61,24 @@
       expand: name => `展开 ${name}`,
       collapse: name => `折叠 ${name}`,
     },
+    zh_HK: {
+      notes: count => `${count} 篇筆記`,
+      ofNotes: (visible, total) => `${total} 篇中 ${visible} 篇`,
+      noMatches: '沒有符合的筆記',
+      loadingNote: '正在載入筆記…',
+      noNotes: '未找到任何 Markdown 筆記。',
+      noteError: '無法載入此筆記。',
+      sourceError: '無法載入 Wiki 來源。請透過 HTTP 提供本站。',
+      copied: '已複製',
+      copyCode: '複製程式碼',
+      showNotes: '顯示筆記',
+      hideNotes: '隱藏筆記',
+      expand: name => `展開 ${name}`,
+      collapse: name => `摺疊 ${name}`,
+    },
   };
-  const ui = UI_STRINGS[shell.dataset.ui === 'zh' ? 'zh' : 'en'];
+  const uiKey = shell.dataset.ui === 'zh_HK' ? 'zh_HK' : shell.dataset.ui === 'zh' ? 'zh' : 'en';
+  const ui = UI_STRINGS[uiKey];
 
   // On a phone the drawer is a bar and the note list hangs out of it as an
   // overlay. This chevron, and focusing the search field, open it; picking a
@@ -1392,11 +1408,38 @@
   }
 
   // ---- Language switch ------------------------------------------------------
-  // The globe in the header raises a small panel listing the languages the wiki
-  // ships in. Each language has its own note tree, so picking another one opens
-  // that wiki at its home note (note ids cannot be carried across).
+  // The globe in the header raises a small panel listing every wiki language.
+  // The list is built here, not copied into each HTML shell, so adding a
+  // language is one entry plus its pages/{locale}/wiki.html + mindmap.html.
+  // Each language has its own note tree, so picking another one opens that
+  // wiki at its home note (note ids cannot be carried across).
+  const WIKI_LANGUAGES = [
+    { id: 'en_US', label: 'English', lang: 'en' },
+    { id: 'zh_CN', label: '简体中文', lang: 'zh-CN' },
+    { id: 'zh_HK', label: '繁體中文', lang: 'zh-HK' },
+    { id: 'de_DE', label: 'Deutsch', lang: 'de' },
+    { id: 'es_ES', label: 'Español', lang: 'es' },
+    { id: 'fr_FR', label: 'Français', lang: 'fr' },
+    { id: 'hi_IN', label: 'हिन्दी', lang: 'hi' },
+    { id: 'ja_JP', label: '日本語', lang: 'ja' },
+    { id: 'ko_KR', label: '한국어', lang: 'ko' },
+    { id: 'pt_BR', label: 'Português', lang: 'pt-BR' },
+    { id: 'ru_RU', label: 'Русский', lang: 'ru' },
+  ];
+  const currentLocale = WIKI_LANGUAGES.some(item => item.id === shell.dataset.locale)
+    ? shell.dataset.locale
+    : 'en_US';
   const langToggle = document.getElementById('wiki-lang-toggle');
   const langMenu = document.getElementById('wiki-lang-menu');
+
+  function buildLangMenu() {
+    if (!langMenu) return;
+    langMenu.setAttribute('role', 'menu');
+    langMenu.innerHTML = WIKI_LANGUAGES.map(item => {
+      const active = item.id === currentLocale;
+      return `<a class="wiki-lang-option${active ? ' is-current' : ''}" href="../${item.id}/wiki.html" hreflang="${item.lang}" lang="${item.lang}" role="menuitem"${active ? ' aria-current="page"' : ''}><span class="wiki-lang-name">${item.label}</span><span class="wiki-lang-tick" aria-hidden="true">✓</span></a>`;
+    }).join('');
+  }
 
   function closeLangMenu(focusToggle = false) {
     if (!langMenu || langMenu.hidden) return;
@@ -1411,9 +1454,11 @@
     if (!langMenu || !langMenu.hidden) return;
     langMenu.hidden = false;
     if (langToggle) langToggle.setAttribute('aria-expanded', 'true');
-    const option = langMenu.querySelector('.wiki-lang-option');
+    const option = langMenu.querySelector('.wiki-lang-option[aria-current="page"]') || langMenu.querySelector('.wiki-lang-option');
     if (option) option.focus();
   }
+
+  buildLangMenu();
 
   if (langToggle && langMenu) {
     langToggle.addEventListener('click', () => {
@@ -1423,12 +1468,23 @@
     langMenu.addEventListener('click', event => {
       const option = event.target.closest('.wiki-lang-option');
       if (!option) return;
-      // The current language has no target: picking it just closes the panel.
-      if (option.dataset.href) {
-        location.href = option.dataset.href;
-        return;
-      }
-      closeLangMenu(true);
+      // The current language points at this page; don't reload it.
+      if (option.getAttribute('aria-current') === 'page') event.preventDefault();
+      closeLangMenu();
+    });
+    langMenu.addEventListener('keydown', event => {
+      const options = [...langMenu.querySelectorAll('.wiki-lang-option')];
+      if (!options.length) return;
+      const index = options.indexOf(document.activeElement);
+      const focus = next => {
+        event.preventDefault();
+        options[(next + options.length) % options.length].focus();
+      };
+      if (event.key === 'ArrowDown') focus(index + 1);
+      else if (event.key === 'ArrowUp') focus(index - 1);
+      else if (event.key === 'Home') focus(0);
+      else if (event.key === 'End') focus(options.length - 1);
+      else if (event.key === 'Tab') closeLangMenu();
     });
     // A click anywhere else, or Escape, dismisses the panel.
     document.addEventListener('click', event => {

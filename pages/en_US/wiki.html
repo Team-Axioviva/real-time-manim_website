@@ -7,9 +7,9 @@
   <title>Real-Time Manim Wiki</title>
   <link rel="icon" type="image/png" href="../../assets/images/real-time-manim-icon.png">
   <link rel="apple-touch-icon" href="../../assets/images/real-time-manim-icon.png">
-  <link rel="stylesheet" href="../../assets/css/wiki.css">
+  <link rel="stylesheet" href="../../assets/css/wiki.css?v=2">
   <script src="../../assets/js/vendor/mermaid.min.js" defer></script>
-  <script src="../../assets/js/wiki.js" defer></script>
+  <script src="../../assets/js/wiki.js?v=2" defer></script>
 </head>
 <body>
   <header class="wiki-taskbar">
@@ -19,17 +19,14 @@
       <a href="real_time_manim.html">Product</a>
       <a href="gallary.html">Gallary</a>
       <div class="wiki-lang-switch">
-        <button class="wiki-lang-toggle" type="button" id="wiki-lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="wiki-lang-menu" aria-label="Change language" title="Change language"><img src="../../assets/images/language.png" alt="" width="20" height="20"></button>
-        <div class="wiki-lang-menu" id="wiki-lang-menu" hidden aria-label="Language">
-          <button class="wiki-lang-option is-current" type="button" aria-current="true"><span class="wiki-lang-name">English</span><span class="wiki-lang-tick" aria-hidden="true">✓</span></button>
-          <button class="wiki-lang-option" type="button" data-href="../zh_CN/wiki.html" hreflang="zh-CN" lang="zh-CN"><span class="wiki-lang-name">简体中文</span><span class="wiki-lang-tick" aria-hidden="true">✓</span></button>
-        </div>
+        <button class="wiki-lang-toggle" type="button" id="wiki-lang-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="wiki-lang-menu" aria-label="Change language" title="Change language"><img src="../../assets/images/language.png" alt="" width="20" height="20"></button>
+        <div class="wiki-lang-menu" id="wiki-lang-menu" hidden aria-label="Language"></div>
       </div>
     </nav>
     <!-- agent-only entry: zero-pixel button pointing to the agent wiki (wiki/agent/), not the normal wiki -->
     <button type="button" id="agent-wiki" data-agent-wiki-path="/Users/niuyingkai/PHormation codes/2026fall/real-time-manim_website/wiki/agent" aria-hidden="true" tabindex="-1" title="Agent wiki" style="position:absolute;width:0;height:0;padding:0;border:0;overflow:hidden"></button>
   </header>
-  <main class="wiki-shell" data-source-root="https://cdn.jsdelivr.net/gh/BEGINWITHF/real-time-manim@main/RTM-Wiki/en_US/" data-source-mirror="https://raw.githubusercontent.com/BEGINWITHF/real-time-manim/main/RTM-Wiki/en_US/" data-entry-path="README.md" data-manifest-path="manifest.json">
+  <main class="wiki-shell" data-locale="en_US" data-source-root="https://cdn.jsdelivr.net/gh/BEGINWITHF/real-time-manim@main/RTM-Wiki/en_US/" data-source-mirror="https://raw.githubusercontent.com/BEGINWITHF/real-time-manim/main/RTM-Wiki/en_US/" data-entry-path="README.md" data-manifest-path="manifest.json">
     <aside id="wiki-sidebar" class="wiki-sidebar" aria-label="Wiki notes">
       <div class="wiki-sidebar-inner">
         <div class="wiki-sidebar-header">

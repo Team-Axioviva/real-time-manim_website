@@ -114,12 +114,24 @@ button, input { font: inherit; }
   z-index: 6;
   top: calc(100% + calc(12 * var(--unit)));
   right: 0;
-  min-width: calc(180 * var(--unit));
+  min-width: calc(200 * var(--unit));
+  max-height: min(70svh, calc(100svh - var(--taskbar-h) - calc(28 * var(--unit))));
   padding: calc(6 * var(--unit));
   border: 1px solid var(--wiki-line);
   border-radius: calc(10 * var(--unit));
   background: var(--wiki-surface);
   box-shadow: 0 18px 44px rgba(0, 0, 0, .58);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 245, 245, .28) transparent;
+  animation: wiki-lang-in 150ms ease;
+}
+@keyframes wiki-lang-in {
+  from { opacity: 0; transform: translateY(calc(-3 * var(--unit))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiki-lang-menu { animation: none; }
 }
 .wiki-lang-menu[hidden] { display: none; }
 .wiki-lang-option {
@@ -134,7 +146,10 @@ button, input { font: inherit; }
   background: none;
   color: inherit;
   font: inherit;
+  line-height: 1.2;
   text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 .wiki-lang-option:hover { background: rgba(245, 245, 245, .08); }
