@@ -118,7 +118,7 @@
         <p class="stack-eyebrow">The stack</p>
         <h2 class="stack-heading" id="stack-heading">Python in.<br>Vulkan out.</h2>
         <p class="stack-lead">Real-Time-Manim is not a Manim fork. It keeps the scene you already write and replaces the road from that scene to the screen.</p>
-        <p>Python stays the authoring layer. Mobjects, animations, updaters, rate functions — the same ManimCE API, the same files. You don't learn a second way to describe a scene.</p>
+        <p>Python stays the authoring layer. Mobjects, animations, updaters, rate functions all have the same ManimCE API, the same files. You don't learn a second way to describe a scene.</p>
         <p>C is the bridge. The frame crosses one thin native boundary, where each mobject becomes vertices once; the hot path stays compiled and the render loop never re-interprets the scene.</p>
         <p>Vulkan is the renderer. Every shape gets its own pipeline, the GPU is addressed directly, and the swapchain presents a frame the moment it exists. Cairo and OpenGL are no longer on the path.</p>
         <p class="stack-contract">Three layers, one contract: the Manim data model.</p>
@@ -135,7 +135,7 @@
       <div class="export-copy">
         <p class="export-eyebrow">Export</p>
         <h2 class="export-heading" id="export-heading">The window<br>is the file.</h2>
-        <p class="export-lead">A window pops out instantly. The same window is the file — it records the frame you already see.</p>
+        <p class="export-lead">A window pops out instantly. The same window is the file which records the frame you already see.</p>
         <p>No headless pass at the end: RTM reads the Vulkan framebuffer and hands it to ffmpeg while the scene runs, so the picture on screen and the frames in the mp4 are the same pixels.</p>
         <p>Hide the window and the readback runs faster than real time; show it and the capture is live. Either way a 60 fps mp4 lands when the scene ends.</p>
         <p class="export-contract">One scene. Every output.</p>
@@ -252,7 +252,7 @@
             </h2>
           </div>
           <div class="wiki-collage-copy">
-            <p class="wiki-collage-lead">351 sample clips from the test suite — a lot of tests, one frame each. Cameras, mobjects, animations, text, graphs, 3D and utilities, all working.</p>
+            <p class="wiki-collage-lead">351 sample clips from the test suite. a lot of tests, one frame each. Cameras, mobjects, animations, text, graphs, 3D and utilities, all working.</p>
             <p class="wiki-collage-caption">351 tests · one frame each · <a class="wiki-collage-fullsize" href="../../assets/images/feature-collage.jpg?v=2" target="_blank" rel="noopener">open full size</a></p>
           </div>
         </div>
