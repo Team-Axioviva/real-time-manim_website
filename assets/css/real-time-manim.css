@@ -73,6 +73,9 @@ button, code { font: inherit; }
 }
 .taskbar a:hover { opacity: .65; }
 .taskbar-nav a { font-size: calc(19 * var(--unit)); }
+/* Direct link to the other product locale (中文 / EN), kept on one line and at
+   its intrinsic width so the CJK label cannot wrap inside the bar. */
+.taskbar-lang { white-space: nowrap; flex: none; }
 .taskbar-download {
   padding: calc(7 * var(--unit)) calc(22 * var(--unit));
   border-radius: 999px;
@@ -1887,8 +1890,8 @@ body.architecture-graph-open { overflow: hidden; }
   .taskbar { gap: 3vw; }
   .taskbar-left { gap: calc(14 * var(--unit)); }
   .taskbar-brand img { width: calc(40 * var(--unit)); height: calc(40 * var(--unit)); }
-  .taskbar-nav { gap: calc(14 * var(--unit)); }
-  .taskbar-nav a { font-size: calc(16 * var(--unit)); }
+  .taskbar-nav { gap: calc(10 * var(--unit)); }
+  .taskbar-nav a { font-size: calc(15 * var(--unit)); }
   /* The 12-track spreads fold to a single column: heading, copy, picture, one
      after another at full measure. */
   .real-life-details > *,

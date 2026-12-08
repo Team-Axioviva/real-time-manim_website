@@ -7,11 +7,19 @@
   const layers = [...heading.querySelectorAll('.wiki-collage-morph-word')];
   if (layers.length < 2) return;
 
-  const words = [
-    'Every feature, one frame.',
-    'Every test, one frame.',
-    'Every demo, one frame.',
-  ];
+  // A page may ship its own headline cycle as data-words="a|b|c" (the zh_CN
+  // page does); without it the original English cycle is used.
+  const authored = (heading.dataset.words || '')
+    .split('|')
+    .map(word => word.trim())
+    .filter(Boolean);
+  const words = authored.length
+    ? authored
+    : [
+        'Every feature, one frame.',
+        'Every test, one frame.',
+        'Every demo, one frame.',
+      ];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const MORPH = 1.5;
   const COOL = 1.2;

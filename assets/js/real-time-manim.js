@@ -8,6 +8,27 @@ const command = document.getElementById('install-command');
 const status = document.getElementById('copy-status');
 let resetStatus;
 
+// Copy-button feedback, keyed by the interface language a page declares on
+// <html data-ui>. English is the default, so the existing pages keep their
+// strings; pages/zh_CN/real_time_manim.html declares zh.
+const COPY_TEXT = {
+  en: {
+    copied: 'Copied',
+    copiedLabel: 'Command copied',
+    copyLabel: 'Copy installation command',
+    copyTitle: 'Copy command',
+    manual: 'Select the command to copy it manually.',
+  },
+  zh: {
+    copied: '已复制',
+    copiedLabel: '命令已复制',
+    copyLabel: '复制安装命令',
+    copyTitle: '复制命令',
+    manual: '请手动选中命令复制。',
+  },
+};
+const copyText = COPY_TEXT[document.documentElement.dataset.ui] || COPY_TEXT.en;
+
 function copyWithSelection(text) {
   const field = document.createElement('textarea');
   field.value = text;
@@ -35,22 +56,22 @@ copyButton.addEventListener('click', async () => {
     } catch {
       copyWithSelection(command.textContent.trim());
     }
-    status.textContent = 'Copied';
+    status.textContent = copyText.copied;
     copyButton.dataset.copied = 'true';
-    copyButton.setAttribute('aria-label', 'Command copied');
-    copyButton.title = 'Copied';
+    copyButton.setAttribute('aria-label', copyText.copiedLabel);
+    copyButton.title = copyText.copied;
   } catch {
-    status.textContent = 'Select the command to copy it manually.';
-    copyButton.setAttribute('aria-label', 'Copy installation command');
-    copyButton.title = 'Copy command';
+    status.textContent = copyText.manual;
+    copyButton.setAttribute('aria-label', copyText.copyLabel);
+    copyButton.title = copyText.copyTitle;
   } finally {
     copyButton.disabled = false;
   }
   resetStatus = setTimeout(() => {
     status.textContent = '';
     copyButton.dataset.copied = 'false';
-    copyButton.setAttribute('aria-label', 'Copy installation command');
-    copyButton.title = 'Copy command';
+    copyButton.setAttribute('aria-label', copyText.copyLabel);
+    copyButton.title = copyText.copyTitle;
   }, 3000);
 });
 

@@ -3,6 +3,34 @@
   if (!root || !window.d3) return;
 
   const d3 = window.d3;
+  // Strings the graph writes at runtime, keyed by the interface language a
+  // page declares on data-ui (graph root, else <html>). English is the
+  // default; pages/zh_CN/real_time_manim.html declares zh.
+  const GRAPH_TEXT = {
+    en: {
+      reading: 'Reading wiki graph...',
+      summary: (notes, connections) => `${notes} notes | ${connections} connections`,
+      unavailable: 'Graph unavailable. Serve the site over HTTP to load the Markdown source.',
+      connections: count => `${count} connections`,
+      rightClick: 'right-click',
+      openLocal: 'open local graph',
+      resize: 'Resize local graph',
+      resizeTopLeft: 'Resize local graph from the top-left corner',
+      recenter: 'Recenter local graph',
+    },
+    zh: {
+      reading: '正在读取 Wiki 图谱…',
+      summary: (notes, connections) => `${notes} 篇笔记 | ${connections} 条连接`,
+      unavailable: '图谱不可用。请通过 HTTP 提供本站点，以加载 Markdown 源。',
+      connections: count => `${count} 条连接`,
+      rightClick: '右键',
+      openLocal: '打开局部图',
+      resize: '调整局部图大小',
+      resizeTopLeft: '从左上角调整局部图大小',
+      recenter: '重新居中局部图',
+    },
+  };
+  const graphText = GRAPH_TEXT[root.dataset.ui || document.documentElement.dataset.ui] || GRAPH_TEXT.en;
   // The manual lives in another repository, served through a public CDN. CDN
   // reachability varies by network — raw.githubusercontent.com is blocked on
   // some, cdn.jsdelivr.net on others — so the element names a primary source
@@ -405,7 +433,7 @@
 
   function tooltipAt(x, y, node) {
     if (localGraphOpen || collapseTimer) return;
-    tooltip.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint"><kbd>right-click</kbd> open local graph</span>`;
+    tooltip.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint"><kbd>${graphText.rightClick}</kbd> ${graphText.openLocal}</span>`;
     tooltip.hidden = false;
     const bounds = root.getBoundingClientRect();
     tooltip.style.left = `${Math.max(10, Math.min(x - bounds.left + 14, bounds.width - tooltip.offsetWidth - 12))}px`;
@@ -425,7 +453,7 @@
   }
 
   function showLocalHover(event, node) {
-    localHover.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint">${node.weight} connections</span>`;
+    localHover.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint">${graphText.connections(node.weight)}</span>`;
     localHover.hidden = false;
     positionLocalHover(event);
   }
@@ -738,7 +766,7 @@
     head.appendChild(header);
     const meta = document.createElement('span');
     meta.className = 'architecture-graph-local-meta';
-    meta.textContent = `${node.weight} connections`;
+    meta.textContent = graphText.connections(node.weight);
     head.appendChild(meta);
     tooltip.appendChild(head);
     const localSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -755,18 +783,18 @@
       grip.innerHTML = `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${paths}</svg>`;
       return grip;
     };
-    const grip = makeResizeGrip('', 'Resize local graph',
+    const grip = makeResizeGrip('', graphText.resize,
       '<path d="M4 12 12 4M8 16 16 8M0 8 8 0" stroke-linecap="round"/>');
     const topLeftGrip = makeResizeGrip('architecture-graph-resize-top-left',
-      'Resize local graph from the top-left corner',
+      graphText.resizeTopLeft,
       '<path d="M12 4 4 12M16 8 8 16M8 0 0 8" stroke-linecap="round"/>');
     tooltip.appendChild(grip);
     tooltip.appendChild(topLeftGrip);
     const recenter = document.createElement('button');
     recenter.type = 'button';
     recenter.className = 'architecture-graph-local-recenter';
-    recenter.setAttribute('aria-label', 'Recenter local graph');
-    recenter.title = 'Recenter local graph';
+    recenter.setAttribute('aria-label', graphText.recenter);
+    recenter.title = graphText.recenter;
     recenter.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     recenter.addEventListener('click', event => { event.stopPropagation(); recenterLocal(); });
     tooltip.appendChild(recenter);
@@ -1031,7 +1059,7 @@
     const probe = document.createElement('div');
     probe.className = 'architecture-graph-tooltip';
     probe.style.visibility = 'hidden';
-    probe.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint"><kbd>right-click</kbd> open local graph</span>`;
+    probe.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint"><kbd>${graphText.rightClick}</kbd> ${graphText.openLocal}</span>`;
     root.appendChild(probe);
     const cardW = probe.offsetWidth;
     const cardH = probe.offsetHeight;
@@ -1072,7 +1100,7 @@
       swapTimer = null;
       if (!collapseTimer) return;
       tooltip.classList.remove('is-local-graph', 'labels-hidden');
-      tooltip.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint"><kbd>right-click</kbd> open local graph</span>`;
+      tooltip.innerHTML = `<strong>${escapeHTML(node.title)}</strong><span class="architecture-graph-hint"><kbd>${graphText.rightClick}</kbd> ${graphText.openLocal}</span>`;
     };
     if (reducedMotion.matches) { finish(); return; }
     tooltip.classList.add('collapsing');
@@ -1338,7 +1366,7 @@
       .attr('class', 'architecture-graph-node')
       .attr('tabindex', 0)
       .attr('role', 'link')
-      .attr('aria-label', node => `${node.title}, ${node.weight} connections`)
+      .attr('aria-label', node => `${node.title}, ${graphText.connections(node.weight)}`)
       .on('pointerenter', (event, node) => {
         if (shiftingView) return;
         highlight(node);
@@ -1541,24 +1569,24 @@
       // Draw the stored graph straight away; the crawl below only corrects it.
       lastSignature = cached.hash;
       await render(cached);
-      setStatus(`${cached.nodes.length} notes | ${cached.edges.length} connections`);
+      setStatus(graphText.summary(cached.nodes.length, cached.edges.length));
     } else {
-      setStatus('Reading wiki graph...');
+      setStatus(graphText.reading);
     }
     try {
       const next = await readGraphSource();
       writeCachedGraph(next);
       if (next.hash === lastSignature) {
-        setStatus(`${next.nodes.length} notes | ${next.edges.length} connections`);
+        setStatus(graphText.summary(next.nodes.length, next.edges.length));
         return;
       }
       lastSignature = next.hash;
       await render(next);
-      setStatus(`${next.nodes.length} notes | ${next.edges.length} connections`);
+      setStatus(graphText.summary(next.nodes.length, next.edges.length));
     } catch (error) {
       console.error('architecture graph:', error);
       // A stale-but-usable cached graph beats an error banner.
-      if (!cached) setStatus('Graph unavailable. Serve the site over HTTP to load the Markdown source.', true);
+      if (!cached) setStatus(graphText.unavailable, true);
     } finally {
       loading = false;
     }

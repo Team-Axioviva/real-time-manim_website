@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN" data-ui="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Real-Time-Manim — 实时渲染</title>
+  <link rel="icon" type="image/png" href="../../assets/images/real-time-manim-icon.png">
+  <link rel="apple-touch-icon" href="../../assets/images/real-time-manim-icon.png">
+  <link rel="stylesheet" href="../../assets/css/real-time-manim.css">
+  <script src="../../assets/js/real-time-manim.js" defer></script>
+  <script src="../../assets/js/scroll-speed.js" defer></script>
+  <script src="../../assets/js/scroll-snap.js" defer></script>
+  <script src="../../assets/js/hero-particles.js" defer></script>
+  <script src="../../assets/js/network-background.js" defer></script>
+  <script src="../../assets/js/stack-particles.js" defer></script>
+  <script src="../../assets/js/export-particles.js" defer></script>
+  <script src="../../assets/js/architecture-particles.js" defer></script>
+  <script src="../../assets/js/vendor/d3.v7.min.js" defer></script>
+  <script src="../../assets/js/architecture-graph.js" defer></script>
+  <script src="../../assets/js/collage-reveal.js" defer></script>
+  <script src="../../assets/js/collage-morph.js" defer></script>
+</head>
+<body>
+  <canvas id="network-background" class="network-background" aria-hidden="true"></canvas>
+  <header class="taskbar">
+    <div class="taskbar-left">
+      <a class="taskbar-brand" href="real_time_manim.html" aria-label="Real-Time-Manim 首页">
+        <img src="../../assets/images/real-time-manim-icon.png" width="40" height="40" alt="">
+      </a>
+      <nav class="taskbar-nav" aria-label="站点导航">
+        <a href="wiki.html">Wiki</a>
+        <a href="../en_US/gallary.html">图库</a>
+        <a href="../en_US/try.html">试一试</a>
+        <a href="../en_US/manteraction.html">Manteraction</a>
+        <a class="taskbar-lang" href="../en_US/real_time_manim.html" hreflang="en" aria-label="查看英文版" title="查看英文版"><span lang="en">English</span></a>
+      </nav>
+    </div>
+    <a class="taskbar-download" href="https://pypi.org/project/real-time-manim/">下载</a>
+    <!-- agent-only entry: zero-pixel button pointing to the agent wiki (wiki/agent/), not the normal wiki -->
+    <button type="button" id="agent-wiki" data-agent-wiki-path="/Users/niuyingkai/PHormation codes/2026fall/real-time-manim_website/wiki/agent" aria-hidden="true" tabindex="-1" title="Agent wiki" style="position:absolute;width:0;height:0;padding:0;border:0;overflow:hidden"></button>
+  </header>
+  <main class="hero">
+    <canvas id="hero-particles" class="hero-particles" data-src="../../assets/images/real-time-manim.jpg" aria-hidden="true"></canvas>
+    <h1 class="hero-title" aria-label="Real Time Manim"><span class="w"><span aria-hidden="true" class="c">R</span><span aria-hidden="true" class="c">e</span><span aria-hidden="true" class="c">a</span><span aria-hidden="true" class="c">l</span></span><span class="w"><span aria-hidden="true" class="c">T</span><span aria-hidden="true" class="c">i</span><span aria-hidden="true" class="c">m</span><span aria-hidden="true" class="c">e</span></span><span class="w"><span aria-hidden="true" class="c">M</span><span aria-hidden="true" class="c">a</span><span aria-hidden="true" class="c">n</span><span aria-hidden="true" class="c">i</span><span aria-hidden="true" class="c">m</span></span></h1>
+    <div class="hero-stage" aria-hidden="true"></div>
+    <div class="social-slot">
+    <div class="social-links" aria-label="项目链接">
+      <a href="https://github.com/BEGINWITHF/real-time-manim" aria-label="GitHub 上的 Real-Time Manim" title="GitHub">
+        <img src="../../assets/images/github.svg" width="20" height="20" alt="">
+      </a>
+      <a href="https://pypi.org/project/real-time-manim/" aria-label="PyPI 上的 Real-Time Manim" title="PyPI">
+        <img src="../../assets/images/pypi.svg" width="20" height="20" alt="">
+      </a>
+      <a href="wiki.html" aria-label="Real-Time-Manim Wiki" title="Wiki">
+        <img class="wiki-icon" src="../../assets/images/wiki.png" width="36" height="36" alt="">
+      </a>
+    </div>
+    </div>
+    <div class="installation-slot">
+    <div class="installation">
+      <div class="install-command">
+        <code id="install-command">pip install real-time-manim</code>
+        <button id="copy-command" type="button" aria-label="复制安装命令" title="复制命令">
+          <svg class="copy-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="12" rx="2"/>
+            <path d="M15 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>
+          </svg>
+          <svg class="check-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="m5 12 4 4L19 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <a class="download" href="https://pypi.org/project/real-time-manim/" aria-label="从 PyPI 下载 Real-Time Manim">
+        <span class="download-label">下载</span>
+      </a>
+      <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+    </div>
+    </div>
+  </main>
+  <div class="banner-background" aria-hidden="true" hidden>
+    <div class="banner-inner">
+      <div class="banner-social">
+        <a href="https://github.com/BEGINWITHF/real-time-manim" aria-label="GitHub 上的 Real-Time Manim" title="GitHub">
+          <img src="../../assets/images/github.svg" width="20" height="20" alt="">
+        </a>
+        <a href="https://pypi.org/project/real-time-manim/" aria-label="PyPI 上的 Real-Time Manim" title="PyPI">
+          <img src="../../assets/images/pypi.svg" width="20" height="20" alt="">
+        </a>
+        <a href="wiki.html" aria-label="Real-Time-Manim Wiki" title="Wiki">
+          <img class="wiki-icon" src="../../assets/images/wiki.png" width="36" height="36" alt="">
+        </a>
+      </div>
+      <button class="banner-title" type="button" aria-label="回到顶部" title="回到顶部">
+        <img class="banner-logo" src="../../assets/images/real-time-manim-icon.png" width="30" height="30" alt="">
+        <span>Real-Time-Manim</span>
+      </button>
+      <a class="banner-download" href="https://pypi.org/project/real-time-manim/">下载</a>
+    </div>
+  </div>
+  <!-- The stack: Python, C and Vulkan. It is the second page; the opening's
+       particles fall into the marks. The full page was removed on 2026-10-26
+       and saved as pages/en_US/real_time_manim_full.html. -->
+  <section class="stack-section" aria-labelledby="stack-heading">
+    <canvas class="stack-particles" aria-hidden="true"></canvas>
+    <div class="stack-inner">
+      <div class="stack-art">
+        <figure class="stack-mark stack-mark-python" data-rotate="-9">
+          <img src="../../assets/images/python.svg" width="86" height="86" alt="Python">
+        </figure>
+        <figure class="stack-mark stack-mark-c" data-rotate="0">
+          <img src="../../assets/images/c.svg" width="86" height="86" alt="C">
+        </figure>
+        <figure class="stack-mark stack-mark-vulkan" data-rotate="0">
+          <img src="../../assets/images/vulkan.svg" width="86" height="86" alt="Vulkan">
+        </figure>
+      </div>
+      <div class="stack-copy">
+        <p class="stack-eyebrow">技术栈</p>
+        <h2 class="stack-heading" id="stack-heading">Python 进。<br>Vulkan 出。</h2>
+        <p class="stack-lead">Real-Time-Manim 不是 Manim 的分支。它保留你已经写好的场景，只替换从场景到屏幕的那条路。</p>
+        <p>Python 仍是创作层。Mobject、动画、更新器、速率函数，都是同一套 ManimCE API、同一批文件。你不需要再学第二种描述场景的方式。</p>
+        <p>C 是桥。每一帧只穿过一层很薄的原生边界：每个 mobject 只在那里变成一次顶点；热路径保持编译后的形态，渲染循环从不重新解释场景。</p>
+        <p>Vulkan 是渲染器。每个形状都有自己的管线，GPU 被直接寻址，交换链在一帧生成的瞬间就把它呈现出来。Cairo 和 OpenGL 不再出现在这条路上。</p>
+        <p class="stack-contract">三层，一个约定：Manim 数据模型。</p>
+      </div>
+    </div>
+  </section>
+  <!-- Export: the stack's dots travel right and become a monitor. The screen is
+       the video slot; when the clip ends the monitor compresses into a line,
+       and the line unfolds into the export methods (all from wiki/agent/
+       runtime.md). -->
+  <section class="export-section" aria-labelledby="export-heading">
+    <canvas class="export-particles" aria-hidden="true"></canvas>
+    <div class="export-inner">
+      <div class="export-copy">
+        <p class="export-eyebrow">导出</p>
+        <h2 class="export-heading" id="export-heading">窗口<br>就是文件。</h2>
+        <p class="export-lead">一个窗口立刻弹出。同一个窗口就是文件，录下的正是你已经看到的那一帧。</p>
+        <p>结尾没有单独的无头一遍：场景运行的同时，RTM 读取 Vulkan 帧缓冲并交给 ffmpeg，屏幕上的画面和 mp4 里的帧是同一批像素。</p>
+        <p>隐藏窗口，回读比实时还快；显示窗口，采集就是直播。无论哪种，场景结束时都会落下一个 60 fps 的 mp4。</p>
+        <p class="export-contract">一个场景，所有输出。</p>
+      </div>
+      <div class="export-visual">
+        <div class="export-monitor">
+          <div class="export-screen">
+            <video class="export-video" src="../../assets/videos/export-window.mp4" poster="../../assets/videos/export-window-poster.jpg" muted playsinline preload="auto" aria-label="导出演示：窗口弹出并即时录制"></video>
+            <div class="export-placeholder" aria-hidden="true">
+              <span class="export-placeholder-mark"></span>
+              <span class="export-placeholder-label">视频位</span>
+              <code>assets/videos/export-window.mp4</code>
+            </div>
+          </div>
+        </div>
+        <ol class="export-list" aria-label="导出 Real-Time-Manim 场景的方式">
+          <li class="export-row">
+            <span class="export-row-index">01</span>
+            <span class="export-row-copy"><code>fast_record_scene()</code><span>离线且最快：帧缓冲直送 ffmpeg，默认隐藏窗口。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">02</span>
+            <span class="export-row-copy"><code>record_scene()</code><span>实时采集用户正在观看的那个窗口。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">03</span>
+            <span class="export-row-copy"><code>start_record() / stop_record()</code><span>在 <code>construct()</code> 里手动包住某一段。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">04</span>
+            <span class="export-row-copy"><code>enable_fast_record()</code><span>不带可见窗口的快路径。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">05</span>
+            <span class="export-row-copy"><code>Timeline.render_mp4()</code><span>走一遍时间表，逐帧编码。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">06</span>
+            <span class="export-row-copy"><code>FrameServer.export_frames()</code><span>任意一组时刻，变成一个装满 PNG 的文件夹。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">07</span>
+            <span class="export-row-copy"><code>FrameServer.save_frame()</code><span>在任意 <code>t</code> 处同步保存一帧。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">08</span>
+            <span class="export-row-copy"><code>FramePreview</code><span>不渲染视频，也能拖看、播放或保存静帧。</span></span>
+          </li>
+          <li class="export-row">
+            <span class="export-row-index">09</span>
+            <span class="export-row-copy"><code>export_srt()</code><span>与录制并排的字幕轨。</span></span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <!-- The fourth page: the live wiki architecture graph. The export list's
+       dots slide down and become the frame around the graph window. -->
+  <section class="wiki-architecture-section" aria-labelledby="architecture-heading">
+    <canvas class="architecture-particles" aria-hidden="true"></canvas>
+    <div class="wiki-architecture-inner">
+      <div class="wiki-architecture-head">
+        <div class="wiki-architecture-title">
+          <p class="wiki-architecture-eyebrow">架构</p>
+          <h2 class="wiki-architecture-heading" id="architecture-heading">整个 Wiki，<br>一张图。</h2>
+        </div>
+        <div class="wiki-architecture-copy">
+          <p class="wiki-architecture-lead">Real-Time-Manim Wiki 的每一条笔记，都按写作时的链接连在一起。拖动地图、搜索标题，或在阅读器里打开一条笔记。</p>
+          <p class="wiki-architecture-note">先点一下地图，再滚动缩放。悬停或轻触圆点查看它的连接；右键节点打开局部图。</p>
+        </div>
+      </div>
+      <div class="architecture-graph" data-source-root="https://cdn.jsdelivr.net/gh/BEGINWITHF/real-time-manim@main/RTM-Wiki/zh_CN/" data-source-mirror="https://raw.githubusercontent.com/BEGINWITHF/real-time-manim/main/RTM-Wiki/zh_CN/" data-entry-path="README.md" data-manifest-path="manifest.json">
+        <div class="architecture-graph-toolbar">
+          <label class="architecture-graph-search-label">
+            <input class="architecture-graph-search" type="search" placeholder="搜索笔记" autocomplete="off">
+            <span class="architecture-graph-search-hint" aria-hidden="true"><kbd>右键</kbd> 打开局部图</span>
+            <ul class="architecture-graph-search-list" hidden></ul>
+          </label>
+          <span class="architecture-graph-status" role="status" aria-live="polite">正在读取 Wiki 图谱…</span>
+          <button class="architecture-graph-refresh" type="button" aria-label="刷新图谱" title="刷新图谱">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4L3 10m0-5v5h5M4 13a8 8 0 0 0 14.9 4L21 14m0 5v-5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="architecture-graph-recenter" type="button" aria-label="重新居中" title="重新居中">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="architecture-graph-fullscreen" type="button" aria-label="全屏查看图谱" title="全屏图谱">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="architecture-graph-viewport">
+          <svg role="img" aria-label="Wiki 笔记连接的可交互图谱"></svg>
+          <div class="architecture-graph-tooltip" role="tooltip" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- The fifth and last page: a full-screen mosaic of one frame from every
+       sample clip. The page pins for two extra screens while the tiles fade in
+       one by one as the wheel moves down, and back out again as it moves up. -->
+  <section class="wiki-collage-section" aria-labelledby="collage-heading">
+    <div class="wiki-collage-pin">
+      <div class="wiki-collage-stage" aria-hidden="true">
+        <div class="wiki-collage-grid" data-image="../../assets/images/feature-collage.jpg?v=2"></div>
+      </div>
+      <div class="wiki-collage-overlay">
+        <div class="wiki-collage-head">
+          <div class="wiki-collage-title">
+            <p class="wiki-collage-eyebrow">测试套件</p>
+            <h2 class="wiki-collage-heading" id="collage-heading" aria-label="每一个功能，一帧。" data-words="每一个功能，一帧。|每一个测试，一帧。|每一个演示，一帧。">
+              <span class="wiki-collage-morph" aria-hidden="true">
+                <span class="wiki-collage-morph-word">每一个功能，一帧。</span>
+                <span class="wiki-collage-morph-word">每一个测试，一帧。</span>
+              </span>
+            </h2>
+          </div>
+          <div class="wiki-collage-copy">
+            <p class="wiki-collage-lead">351 段来自测试套件的示例片段。大量测试，每段一帧。相机、mobject、动画、文本、图表、3D 与工具，全部在运行。</p>
+            <p class="wiki-collage-caption">351 个测试 · 每段一帧 · <a class="wiki-collage-fullsize" href="../../assets/images/feature-collage.jpg?v=2" target="_blank" rel="noopener">查看原图</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

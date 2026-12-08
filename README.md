@@ -13,7 +13,10 @@ pages/
     wiki.html                      Dynamic Markdown wiki and note reader
     mindmap.html                   Stand-alone wiki graph (Architecture panel)
     phormation.html                Club PHormation page
-  zh_CN/  zh_HK/  de_DE/  es_ES/  fr_FR/  hi_IN/  ja_JP/  ko_KR/  pt_BR/  ru_RU/
+  zh_CN/
+    real_time_manim.html           Chinese product page (en_US twin)
+    wiki.html  mindmap.html        Localized wiki shell
+  zh_HK/  de_DE/  es_ES/  fr_FR/  hi_IN/  ja_JP/  ko_KR/  pt_BR/  ru_RU/
                                    Localized wiki.html + mindmap.html shells
 wiki/
   agent/                           Agent-facing reference (see AGENTS.md, llms.txt)
@@ -109,6 +112,14 @@ ko_KR, pt_BR, ru_RU**), with a matching `mindmap.html` in each
 scrollable list, and arrow/Home/End keyboard movement. The other three HTML
 files remain empty until their designs are requested. Mobile layout is
 implemented for the product and wiki surfaces.
+
+`pages/zh_CN/real_time_manim.html` is the Chinese twin of the product page
+(same stylesheet and scripts, copy translated, graph pointed at the zh_CN
+RTM-Wiki). The shared scripts localize only when the page asks: the copy
+button and the graph read `data-ui` on `<html>` (English default), and
+`collage-morph.js` cycles whatever `data-words` the heading carries. The two
+taskbars link to each other — 中文 on the English page, English on the Chinese
+one.
 
 The RTM page uses the supplied logo, Times New Roman, a black background,
 off-white foreground, and charcoal controls. Social icons are 20 px, based on

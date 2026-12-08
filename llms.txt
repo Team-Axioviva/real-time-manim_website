@@ -8,5 +8,6 @@
 
 ## Human pages
 - [Product](pages/en_US/real_time_manim.html)
+- [Product (zh)](pages/zh_CN/real_time_manim.html)
 - [Wiki (en)](pages/en_US/wiki.html)
 - [Wiki (zh)](pages/zh_CN/wiki.html)
