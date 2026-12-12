@@ -117,11 +117,11 @@
       </div>
       <div class="stack-copy">
         <p class="stack-eyebrow">技术栈</p>
-        <h2 class="stack-heading" id="stack-heading">Python 进。<br>Vulkan 出。</h2>
-        <p class="stack-lead">Real-Time-Manim 不是 Manim 的分支。它保留你已经写好的场景，只替换从场景到屏幕的那条路。</p>
-        <p>Python 仍是创作层。Mobject、动画、更新器、速率函数，都是同一套 ManimCE API、同一批文件。你不需要再学第二种描述场景的方式。</p>
-        <p>C 是桥。每一帧只穿过一层很薄的原生边界：每个 mobject 只在那里变成一次顶点；热路径保持编译后的形态，渲染循环从不重新解释场景。</p>
-        <p>Vulkan 是渲染器。每个形状都有自己的管线，GPU 被直接寻址，交换链在一帧生成的瞬间就把它呈现出来。Cairo 和 OpenGL 不再出现在这条路上。</p>
+        <h2 class="stack-heading" id="stack-heading">Python 转为 Vulkan。</h2>
+        <p class="stack-lead">Real-Time-Manim 与 Manim 完全不使用一条路径。它完全代替了从场景到屏幕的渲染，但是保留了最终的渲染效果。</p>
+        <p>Python API 仍然可以使用。Mobject、动画、更新器、速率函数，都是同样的写法，同样的文件。无需学习一种新语言。</p>
+        <p>C 是渲染的基础。每一帧只穿过一层很薄的原生边界：每个 mobject 只在那里变成一次顶点；热路径保持编译后的形态，渲染循环从不重新解释场景。</p>
+        <p>Vulkan 是渲染的引擎。每个形状都有自己的管线，GPU 被直接寻址，交换链在一帧以内就把它呈现出来。Cairo 和 OpenGL 无需再出现在这条路上。</p>
         <p class="stack-contract">三层，一个约定：Manim 数据模型。</p>
       </div>
     </div>
@@ -135,10 +135,10 @@
     <div class="export-inner">
       <div class="export-copy">
         <p class="export-eyebrow">导出</p>
-        <h2 class="export-heading" id="export-heading">窗口<br>就是文件。</h2>
-        <p class="export-lead">一个窗口立刻弹出。同一个窗口就是文件，录下的正是你已经看到的那一帧。</p>
-        <p>结尾没有单独的无头一遍：场景运行的同时，RTM 读取 Vulkan 帧缓冲并交给 ffmpeg，屏幕上的画面和 mp4 里的帧是同一批像素。</p>
-        <p>隐藏窗口，回读比实时还快；显示窗口，采集就是直播。无论哪种，场景结束时都会落下一个 60 fps 的 mp4。</p>
+        <h2 class="export-heading" id="export-heading">窗口<br>即文件。</h2>
+        <p class="export-lead">输入指令以后，一个窗口会立刻弹出。这个窗口就是文件，也是你看到的那一帧。</p>
+        <p>没有任何非必要的操作：场景运行的同时，RTM 读取 Vulkan 帧缓冲并交给 ffmpeg，屏幕上的画面和 mp4 里的帧是同一批像素。</p>
+        <p>隐藏窗口时回读比实时还快，显示窗口时采集就是直播。无论哪种情况，场景结束时都会落下一个 60 fps 的 mp4。</p>
         <p class="export-contract">一个场景，所有输出。</p>
       </div>
       <div class="export-visual">
@@ -201,10 +201,10 @@
       <div class="wiki-architecture-head">
         <div class="wiki-architecture-title">
           <p class="wiki-architecture-eyebrow">架构</p>
-          <h2 class="wiki-architecture-heading" id="architecture-heading">整个 Wiki，<br>一张图。</h2>
+          <h2 class="wiki-architecture-heading" id="architecture-heading">一个 Wiki，<br>一张图。</h2>
         </div>
         <div class="wiki-architecture-copy">
-          <p class="wiki-architecture-lead">Real-Time-Manim Wiki 的每一条笔记，都按写作时的链接连在一起。拖动地图、搜索标题，或在阅读器里打开一条笔记。</p>
+          <p class="wiki-architecture-lead">Real-Time-Manim Wiki 是按写作链接连在一起的笔记。你可以拖动地图、搜索标题，或在阅读器里打开一条笔记。</p>
           <p class="wiki-architecture-note">先点一下地图，再滚动缩放。悬停或轻触圆点查看它的连接；右键节点打开局部图。</p>
         </div>
       </div>
@@ -245,15 +245,15 @@
         <div class="wiki-collage-head">
           <div class="wiki-collage-title">
             <p class="wiki-collage-eyebrow">测试套件</p>
-            <h2 class="wiki-collage-heading" id="collage-heading" aria-label="每一个功能，一帧。" data-words="每一个功能，一帧。|每一个测试，一帧。|每一个演示，一帧。">
+            <h2 class="wiki-collage-heading" id="collage-heading" aria-label="一帧一功能。" data-words="一帧一功能。|一帧一测试。">
               <span class="wiki-collage-morph" aria-hidden="true">
-                <span class="wiki-collage-morph-word">每一个功能，一帧。</span>
-                <span class="wiki-collage-morph-word">每一个测试，一帧。</span>
+                <span class="wiki-collage-morph-word">一帧一功能。</span>
+                <span class="wiki-collage-morph-word">一帧一测试。</span>
               </span>
             </h2>
           </div>
           <div class="wiki-collage-copy">
-            <p class="wiki-collage-lead">351 段来自测试套件的示例片段。大量测试，每段一帧。相机、mobject、动画、文本、图表、3D 与工具，全部在运行。</p>
+            <p class="wiki-collage-lead">351 段来自测试套件的片段。众多测试各有一帧。相机、mobject、动画、文本、图标、3D 与工具都在其中。</p>
             <p class="wiki-collage-caption">351 个测试 · 每段一帧 · <a class="wiki-collage-fullsize" href="../../assets/images/feature-collage.jpg?v=2" target="_blank" rel="noopener">查看原图</a></p>
           </div>
         </div>
