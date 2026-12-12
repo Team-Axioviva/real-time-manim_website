@@ -20,6 +20,7 @@
   <script src="../../assets/js/architecture-graph.js" defer></script>
   <script src="../../assets/js/collage-reveal.js" defer></script>
   <script src="../../assets/js/collage-morph.js" defer></script>
+  <script src="../../assets/js/news.js" defer></script>
 </head>
 <body>
   <canvas id="network-background" class="network-background" aria-hidden="true"></canvas>
@@ -257,6 +258,51 @@
             <p class="wiki-collage-caption">351 个测试 · 每段一帧 · <a class="wiki-collage-fullsize" href="../../assets/images/feature-collage.jpg?v=2" target="_blank" rel="noopener">查看原图</a></p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+  <!-- The sixth page: the org newsroom, after the collage. Announcements and
+       show-and-tell come from GitHub Discussions through the org site's
+       news/manifest.json; the category distribution and the latest stories are
+       drawn by assets/js/news.js, and every row opens the newsroom reader.
+       Without JS the section stays a static link to the newsroom. -->
+  <section class="news-section" aria-labelledby="news-heading">
+    <div class="news-inner" data-rtm-news>
+      <div class="news-head">
+        <div class="news-title">
+          <p class="news-eyebrow">新闻</p>
+          <h2 class="news-heading" id="news-heading">来自新闻室。</h2>
+        </div>
+        <div class="news-copy">
+          <p class="news-lead">团队的公告与展示分享，同步自 GitHub Discussions。</p>
+          <a class="news-all" href="https://team-axioviva.github.io/websites/zh-CN/news.html">全部新闻 <span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </div>
+      <div class="news-body" data-news-body hidden>
+        <div class="news-dist" data-news-dist hidden>
+          <p class="news-dist-head">分类分布</p>
+          <div class="news-dist-bar" data-news-dist-bar role="img"></div>
+          <div class="news-dist-legend" data-news-dist-legend></div>
+        </div>
+        <div class="news-groups" data-news-groups>
+          <section class="news-group" data-news-group="announcements" aria-labelledby="news-announcements">
+            <div class="news-group-head">
+              <h3 class="news-group-title" id="news-announcements"><i class="news-dot news-fill-0" aria-hidden="true"></i>公告 <span class="news-group-count" data-news-count></span></h3>
+              <a class="news-group-source" href="https://github.com/Team-Axioviva/real-time-manim/discussions/categories/announcements" target="_blank" rel="noopener">GitHub 讨论 <span aria-hidden="true">&nearr;</span></a>
+            </div>
+            <ol class="news-list" data-news-list="announcements"></ol>
+            <p class="news-group-empty" data-news-group-empty hidden>暂无内容。</p>
+          </section>
+          <section class="news-group" data-news-group="show-and-tell" aria-labelledby="news-show-and-tell">
+            <div class="news-group-head">
+              <h3 class="news-group-title" id="news-show-and-tell"><i class="news-dot news-fill-1" aria-hidden="true"></i>展示与分享 <span class="news-group-count" data-news-count></span></h3>
+              <a class="news-group-source" href="https://github.com/Team-Axioviva/real-time-manim/discussions/categories/show-and-tell" target="_blank" rel="noopener">GitHub 讨论 <span aria-hidden="true">&nearr;</span></a>
+            </div>
+            <ol class="news-list" data-news-list="show-and-tell"></ol>
+            <p class="news-group-empty" data-news-group-empty hidden>暂无内容。</p>
+          </section>
+        </div>
+        <p class="news-empty" data-news-empty hidden>新闻暂时无法加载，请前往 GitHub Discussions 查看新闻室。</p>
       </div>
     </div>
   </section>

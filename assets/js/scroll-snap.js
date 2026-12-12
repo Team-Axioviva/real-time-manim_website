@@ -11,6 +11,7 @@
   const stack = document.querySelector('.stack-section');
   const exportSection = document.querySelector('.export-section');
   const architecture = document.querySelector('.wiki-architecture-section');
+  const news = document.querySelector('.news-section');
   const points = [];
   let frame = 0;
   let idle = 0;
@@ -53,6 +54,9 @@
     }
     if (architecture) {
       add(architecture.getBoundingClientRect().top + window.scrollY);
+    }
+    if (news) {
+      add(news.getBoundingClientRect().top + window.scrollY);
     }
     add(maxScroll());
     points.sort((a, b) => a - b);

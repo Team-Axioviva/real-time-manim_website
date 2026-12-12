@@ -19,6 +19,8 @@ wiki/
   agent/                           Agent-facing reference (see AGENTS.md, llms.txt)
 assets/
   css/main.css                    Shared minimal layout
+  js/
+    news.js                       Org newsroom -> category distribution + latest stories
   videos/
     export-window.mp4             Export page demo clip (supplied separately)
 docs/
@@ -85,10 +87,19 @@ a Magic UI-style two-layer morph (`assets/js/collage-morph.js`): every feature /
 test / demo, one frame, cross-fading through blur and opacity with a 1.2s hold.
 The eyebrow and lead say test suite/tests, and the caption links to the full-size
 JPEG.
+A sixth page closes the document after the collage: `.news-section` carries the
+org newsroom's two GitHub Discussions categories. `assets/js/news.js` reads
+`https://team-axioviva.github.io/news/manifest.json` at runtime and draws the
+category distribution as one bar plus **two separate indexes** — Announcements
+and Show and tell, each with its own count and GitHub category link, up to four
+stories, and a “No posts yet.” line until the first post lands. Every row opens
+the matching locale's `news.html?post=<slug>`, and the All news link sits in the
+head. The markup is a static link without JS; a failed fetch hides both indexes
+and shows a note. The section is at the page end, after the collage.
 `assets/js/scroll-snap.js` adds a gentle magnetic settle at the opening,
 the stack content (40px from the top), the export content (96px from the top,
-below the open bar), the architecture page and the page bottom; it only acts
-after the wheel stops within ~150px of one of those. The particle background is
+below the open bar), the architecture page, the news page and the page bottom; it
+only acts after the wheel stops within ~150px of one of those. The particle background is
 `assets/js/network-background.js`, wheel speed is capped by
 `assets/js/scroll-speed.js` (and wheel events inside the graph are left to D3 so
 zoom and page scroll do not fight), and the magnetic settle is
