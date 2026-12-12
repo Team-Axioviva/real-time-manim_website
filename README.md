@@ -8,11 +8,8 @@ A static, five-page scaffold. Plain HTML and shared CSS; no build step.
 pages/
   en_US/
     real_time_manim.html           Real-Time Manim product page
-    manteraction.html              Manteraction product page
-    try.html                       Try Real-Time Manim placeholder
     wiki.html                      Dynamic Markdown wiki and note reader
     mindmap.html                   Stand-alone wiki graph (Architecture panel)
-    phormation.html                Club PHormation page
   zh_CN/
     real_time_manim.html           Chinese product page (en_US twin)
     wiki.html  mindmap.html        Localized wiki shell
@@ -109,9 +106,10 @@ locale (currently **en_US, zh_CN, zh_HK, de_DE, es_ES, fr_FR, hi_IN, ja_JP,
 ko_KR, pt_BR, ru_RU**), with a matching `mindmap.html` in each
 `pages/{locale}/` folder. The globe menu is built from `WIKI_LANGUAGES` in
 `assets/js/wiki.js`: native language names, the current locale marked, a
-scrollable list, and arrow/Home/End keyboard movement. The other three HTML
-files remain empty until their designs are requested. Mobile layout is
-implemented for the product and wiki surfaces.
+scrollable list, and arrow/Home/End keyboard movement. The taskbar's Try entry leaves the site for the snippet collection,
+https://github.com/Team-Axioviva/rtm-50-snippets — 50 commented, one-idea-per-file
+scenes that each render their own MP4. Mobile layout is implemented for the
+product and wiki surfaces.
 
 `pages/zh_CN/real_time_manim.html` is the Chinese twin of the product page
 (same stylesheet and scripts, copy translated, graph pointed at the zh_CN
