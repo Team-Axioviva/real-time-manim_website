@@ -121,7 +121,11 @@ ko_KR, pt_BR, ru_RU**), with a matching `mindmap.html` in each
 `assets/js/wiki.js`: native language names, the current locale marked, a
 scrollable list, and arrow/Home/End keyboard movement. The taskbar's Try entry leaves the site for the snippet collection,
 https://github.com/Team-Axioviva/rtm-50-snippets — 50 commented, one-idea-per-file
-scenes that each render their own MP4. Mobile layout is implemented for the
+scenes that each render their own MP4. The two sites cross-link: the hero social
+pill and the sticky banner carry the Team Axioviva mark
+(`assets/images/axioviva-mark-white.png`) to the org home page of the matching
+locale, and the taskbar's Manteraction entry opens the org home page's
+Manteraction section. Mobile layout is implemented for the
 product and wiki surfaces.
 
 `pages/zh_CN/real_time_manim.html` is the Chinese twin of the product page
