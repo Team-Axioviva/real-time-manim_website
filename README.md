@@ -94,8 +94,10 @@ category distribution as one bar plus **two separate indexes** — Announcements
 and Show and tell, each with its own count and GitHub category link, up to four
 stories, and a “No posts yet.” line until the first post lands. Every row opens
 the matching locale's `news.html?post=<slug>`, and the All news link sits in the
-head. The markup is a static link without JS; a failed fetch hides both indexes
-and shows a note. The section is at the page end, after the collage.
+head. The script re-reads the manifest every ten minutes and when the tab comes
+back (the org site's scheduled deploy keeps the manifest fresh); the markup is a
+static link without JS, and a failed fetch hides both indexes and shows a note.
+The section is at the page end, after the collage.
 `assets/js/scroll-snap.js` adds a gentle magnetic settle at the opening,
 the stack content (40px from the top), the export content (96px from the top,
 below the open bar), the architecture page, the news page and the page bottom; it

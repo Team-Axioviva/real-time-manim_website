@@ -37,7 +37,10 @@
       : `${parts[1]}.${parts[2]}.${parts[0]}`;
   }
 
+  let rendered = false;
+
   function fail() {
+    if (rendered) return; // keep whatever is on screen
     host.classList.add('is-static');
     if (dist) dist.hidden = true;
     if (groupsEl) groupsEl.hidden = true;
@@ -61,7 +64,11 @@
     return row;
   }
 
-  fetch(ORG + 'news/manifest.json', { cache: 'no-cache' })
+  // Auto-fresh: the org deploy refreshes the manifest on a schedule, and this
+  // page re-reads it on a ten-minute timer and when the tab comes back, so a
+  // visitor left on the page picks up new posts without a reload.
+  function load() {
+    fetch(ORG + 'news/manifest.json?t=' + Math.round(Date.now() / 60000), { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
@@ -126,8 +133,24 @@
         }
         if (group.empty) group.empty.hidden = items.length > 0;
       });
+      host.classList.remove('is-static');
+      if (groupsEl) groupsEl.hidden = false;
       if (empty) empty.hidden = true;
       if (body) body.hidden = false;
+      rendered = true;
     })
     .catch(fail);
+  }
+
+  load();
+  let lastLoad = Date.now();
+  function tick() {
+    if (document.visibilityState !== 'visible') return;
+    lastLoad = Date.now();
+    load();
+  }
+  setInterval(tick, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && Date.now() - lastLoad > 60 * 1000) tick();
+  });
 })();
