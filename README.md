@@ -119,9 +119,11 @@ locale (currently **en_US, zh_CN, zh_HK, de_DE, es_ES, fr_FR, hi_IN, ja_JP,
 ko_KR, pt_BR, ru_RU**), with a matching `mindmap.html` in each
 `pages/{locale}/` folder. The globe menu is built from `WIKI_LANGUAGES` in
 `assets/js/wiki.js`: native language names, the current locale marked, a
-scrollable list, and arrow/Home/End keyboard movement. The taskbar's Try entry leaves the site for the snippet collection,
-https://github.com/Team-Axioviva/rtm-50-snippets — 50 commented, one-idea-per-file
-scenes that each render their own MP4. Mobile layout is implemented for the
+scrollable list, and arrow/Home/End keyboard movement. The taskbar's Try entry leaves the site for a live Binder
+session of the snippet collection,
+https://mybinder.org/v2/gh/Team-Axioviva/rtm-50-snippets/HEAD?urlpath=lab/tree/notebooks/01_square_to_circle.ipynb —
+JupyterLab opening the repo's first notebook with real-time-manim (Linux/X11 backend, Mesa lavapipe, Xvfb) installed by `.binder/`; the collection's
+README links the rest of the 50 commented, one-idea-per-file scenes that each render their own MP4. Mobile layout is implemented for the
 product and wiki surfaces.
 
 `pages/zh_CN/real_time_manim.html` is the Chinese twin of the product page
